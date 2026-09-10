@@ -1,7 +1,7 @@
 server:
   port: 8080
 
-spring:
+
 #  cloud:
 #    gateway:
 #      server:
@@ -52,6 +52,7 @@ spring:
 #              predicates:
 #                - Path=/eureka/css/**,/eureka/js/**,/eureka/fonts/**,/eureka/images/**
 
+
 eureka:
   client:
     service-url:
@@ -97,3 +98,12 @@ resilience4j:
 #      springframework:
 #        cloud:
 #          gateway: TRACE
+
+
+  # Security
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://127.0.0.1:8443/realms/ecommerce-application
