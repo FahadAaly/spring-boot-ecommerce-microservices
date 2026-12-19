@@ -1,58 +1,9 @@
 server:
   port: 8080
 
-
-#  cloud:
-#    gateway:
-#      server:
-#        webflux:
-#          routes:
-#            # ==========================================
-#            # 1. Product Service Route
-#            # ==========================================
-#            - id: product-service
-#              uri: lb://PRODUCT-SERVICE
-#              predicates:
-#                - Path=/products/**,/api/products/**
-#              filters:
-#                - "RewritePath=/products(?<segment>/?.*),/api/products${segment}"
-#
-#            # ==========================================
-#            # 2. User Service Route
-#            # ==========================================
-#            - id: user-service
-#              uri: lb://USER-SERVICE
-#              predicates:
-#                - Path=/users/**,/api/users/**
-#              filters:
-#                - "RewritePath=/users(?<segment>/?.*),/api/users${segment}"
-#
-#            # ==========================================
-#            # 3. Order & Cart Service Route
-#            # ==========================================
-#            - id: order-service
-#              uri: lb://ORDER-SERVICE
-#              predicates:
-#                - Path=/orders/**,/api/orders/**,/api/cart/**,/cart/**
-#              filters:
-#                - "RewritePath=/(?<segment>.*),/api/${segment}"
-#
-#            # ==========================================
-#            # 4. Eureka Server Dashboard Routes
-#            # ==========================================
-#            - id: eureka-server-ui
-#              uri: http://localhost:8761
-#              predicates:
-#                - Path=/eureka/main
-#              filters:
-#                - SetPath=/
-#
-#            - id: eureka-server-static
-#              uri: http://localhost:8761
-#              predicates:
-#                - Path=/eureka/css/**,/eureka/js/**,/eureka/fonts/**,/eureka/images/**
-
-
+spring:
+  application:
+    name: api-gateway
 eureka:
   client:
     service-url:
@@ -76,34 +27,19 @@ management:
     sampling:
       probability: 1.0
 
-# Circuit Breaker
 resilience4j:
   circuitbreaker:
     instances:
       ecomBreaker:
-        registerHealthIndicator: true
-        slidingWindowSize: 10
-        minimumNumberOfCalls: 5
-        permittedNumberOfCallsInHalfOpenState: 3
-        waitDurationInOpenState: 10s
-        failureRateThreshold: 50
-        automaticTransitionFromOpenToHalfOpenEnabled: true
-        slidingWindowType: count_based
-
-#logging:
-#  level:
-#    root: info
-#    org.springframework.cloud.gateway.route.RouteDefinitionLocator: INFO
-#    org:
-#      springframework:
-#        cloud:
-#          gateway: TRACE
-
-
-  # Security
-spring:
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://127.0.0.1:8443/realms/ecommerce-application
+        register-health-indicator: true
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 5
+        permitted-number-of-calls-in-half-open-state: 3
+        wait-duration-in-open-state: 10s
+        failure-rate-threshold: 50
+        automatic-transition-from-open-to-half-open-enabled: true
+  timelimiter:
+    instances:
+      ecomBreaker:
+        timeout-duration: 5s
