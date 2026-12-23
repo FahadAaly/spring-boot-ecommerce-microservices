@@ -58,8 +58,8 @@ public class GatewayConfig {
                     "product-service",
                     "lb://PRODUCT-SERVICE",
                     new String[]{"/products/**", "/api/products/**"},
-                    "/(api/)?products(?<segment>/?.*)",
-                    "/api/products${segment}",
+                    "/(api/)?products(?<segment>/?.*)", // Capturing what is after products/path in segment
+                    "/api/products${segment}",                      // Then we bind the capture path to segment
                     null,
                     "productServiceCircuitBreaker",
                     "forward:/fallback/product",

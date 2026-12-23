@@ -10,7 +10,7 @@ import com.ecommerce.order.models.OrderItem;
 import com.ecommerce.order.models.OrderStatus;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -22,8 +22,9 @@ import java.util.Optional;
 public class OrderService {
     private final CartItemService cartItemService;
     private final OrderRepository orderRepository;
+    private final StreamBridge streamBridge;
 
-    private final RabbitTemplate rabbitTemplate;
+//    private final RabbitTemplate rabbitTemplate;
 
     @Transactional
     public Optional<OrderResponse> createOrder(String userId) {
@@ -83,9 +84,7 @@ public class OrderService {
                 .items(itemDtos)
                 .createdAt(savedOrder.getCreatedAt())
                 .build();
-
-        rabbitTemplate.convertAndSend("order.exchange", "order.tracking", event);
-
+        streamBridge.send("createOrder-out-0", event);
         return Optional.of(mapToOrderResponse(savedOrder));
     }
 
