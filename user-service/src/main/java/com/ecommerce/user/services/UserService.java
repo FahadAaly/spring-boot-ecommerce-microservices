@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class UserService {
     private final UserRepository userRepository;
+    private final KeycloakAdminService keycloakAdminService;
 
 
     public Optional<UserResponse> fetchUser(String id) {
@@ -24,14 +25,17 @@ public class UserService {
     }
 
     public List<UserResponse> fetchAllUsers() {
-        return userRepository.findAll().stream()
-                .map(this::mapToUserResponse)
-                .collect(Collectors.toList());
+        return userRepository.findAll().stream().map(this::mapToUserResponse).collect(Collectors.toList());
     }
 
     public void addUser(UserRequest userRequest) {
+        String token = keycloakAdminService.getAdminTokenAccess();
+        String keycloakUserId = keycloakAdminService.createUser(token, userRequest);
+
         User user = new User();
         updateUserFromRequest(user, userRequest);
+        user.setKeycloakId(keycloakUserId);
+        keycloakAdminService.assignRealmRoleToUSer(userRequest.getUsername(), "USER", keycloakUserId);
         userRepository.save(user);
     }
 
@@ -77,11 +81,13 @@ public class UserService {
     private UserResponse mapToUserResponse(User user) {
         UserResponse response = new UserResponse();
         response.setId(String.valueOf(user.getId()));
+        response.setKeycloakId(String.valueOf(user.getKeycloakId()));
         response.setFirstName(user.getFirstName());
         response.setLastName(user.getLastName());
         response.setEmail(user.getEmail());
         response.setPhone(user.getPhone());
         response.setRole(user.getRole());
+
 
         if (user.getAddress() != null) {
             AddressDTO addressResponse = new AddressDTO();

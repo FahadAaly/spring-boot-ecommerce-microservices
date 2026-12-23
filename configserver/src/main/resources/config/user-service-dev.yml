@@ -32,3 +32,12 @@ eureka:
     defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
+keycloak:
+  admin:
+    user: ${KEYCLOAK_USER}
+    password: ${KEYCLOAK_PASSWORD}
+    serverUrl: ${KEYCLOAK_SERVERURL}
+    realm: ${KEYCLOAK_REALM}
+    clientId: ${KEYCLOAK_CLIENT_ID}
+    clientUidId: ${KEYCLOAK_CLIENT_UID_ID}

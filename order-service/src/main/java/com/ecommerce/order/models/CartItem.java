@@ -1,6 +1,5 @@
 package com.ecommerce.order.models;
 
-import com.rabbitmq.client.AMQP;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.CreationTimestamp;
