@@ -37,7 +37,10 @@ keycloak:
   admin:
     user: ${KEYCLOAK_USER}
     password: ${KEYCLOAK_PASSWORD}
-    serverUrl: ${KEYCLOAK_SERVERURL}
+    serverUrl: ${KEYCLOAK_SERVER_URL}
     realm: ${KEYCLOAK_REALM}
     clientId: ${KEYCLOAK_CLIENT_ID}
     clientUidId: ${KEYCLOAK_CLIENT_UID_ID}
+
+server:
+  port: 8082

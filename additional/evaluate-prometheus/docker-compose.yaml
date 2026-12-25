@@ -154,7 +154,7 @@ services:
       - loki
     
 
-  gateway:
+  loki-gateway:
     image: nginx:latest
     depends_on:
       - read

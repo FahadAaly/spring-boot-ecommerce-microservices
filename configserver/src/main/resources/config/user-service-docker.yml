@@ -1,0 +1,47 @@
+spring:
+  mongodb:
+    uri: mongodb+srv://${MONGODB_USER}:${MONGODB_PASSWORD}@ecom-user.myypphv.mongodb.net/userdb?appName=ecom-user
+    database: userdb
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USER:guest}
+    password: ${RABBITMQ_PASSWORD:guest}
+    virtual-host: ${RABBITMQ_VHOST:naalslwv}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  tracing:
+    sampling:
+      probability: 1.0
+
+logging:
+  file:
+    name: logs/${spring.application.name}.log
+  logback:
+    rollingpolicy:
+      max-file-size: 5MB
+      max-history: 7
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://eureka:8761/eureka/
+
+keycloak:
+  admin:
+    user: ${KEYCLOAK_USER}
+    password: ${KEYCLOAK_PASSWORD}
+    serverUrl: ${KEYCLOAK_SERVER_URL}
+    realm: ${KEYCLOAK_REALM}
+    clientId: ${KEYCLOAK_CLIENT_ID}
+    clientUidId: ${KEYCLOAK_CLIENT_UID_ID}
+
+server:
+  port: 8082

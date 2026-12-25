@@ -1,12 +1,7 @@
-#spring.application.name=order
-
 spring:
   application:
     name: order-service
   config:
-    import: configserver:http://localhost:8084
+    import: configserver:${CONFIG_SERVER_URL:http://localhost:8084}
   profiles:
     active: dev
-
-server:
-  port: 8083
